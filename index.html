@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Surprise 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(145deg, #102e2a, #16443b, #092923);
+    color: white;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 35px 20px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: #f5d9a3;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 9vw, 58px);
+    color: #f7dba8;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e1eee7;
+    margin-bottom: 35px;
+}
+
+.tree {
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: swing 3s ease-in-out infinite;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+
+.gift-area {
+    margin: 45px auto 35px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift {
+    width: 135px;
+    height: 115px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    animation: bounce 2s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.1);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.box {
+    position: absolute;
+    width: 135px;
+    height: 90px;
+    background: #d94c57;
+    bottom: 0;
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.box::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 100%;
+    background: #f6d38d;
+    left: 55px;
+}
+
+.lid {
+    position: absolute;
+    width: 145px;
+    height: 25px;
+    background: #ed6970;
+    top: 15px;
+    left: -5px;
+    border-radius: 5px;
+    z-index: 3;
+    transition: transform 0.8s ease;
+}
+
+.lid::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 25px;
+    background: #f6d38d;
+    left: 60px;
+}
+
+.bow {
+    position: absolute;
+    top: -12px;
+    left: 53px;
+    z-index: 4;
+    font-size: 36px;
+}
+
+.gift.open .lid {
+    transform: translateY(-75px) rotate(-20deg);
+}
+
+.gift.open {
+    animation: none;
+    pointer-events: none;
+}
+
+.click-text {
+    color: #f5d9a3;
+    font-size: 13px;
+    letter-spacing: 2px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+
+.surprise {
+    display: none;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 30px 22px;
+    margin-top: 25px;
+    backdrop-filter: blur(10px);
+    animation: reveal 1s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.surprise h2 {
+    font-family: 'Pacifico', cursive;
+    color: #f7dba8;
+    font-size: 29px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.surprise p {
+    font-size: 15px;
+    line-height: 2;
+    color: #f0f5ef;
+}
+
+.heart {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.from {
+    color: #f7dba8;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+
+button {
+    border: none;
+    background: #f6d38d;
+    color: #173b30;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #b6cfc1;
+    letter-spacing: 1px;
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    z-index: 10;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tag">✨ A LITTLE CHRISTMAS MAGIC ✨</div>
+
+    <div class="tree">🎄</div>
+
+    <h1>Merry Christmas!</h1>
+
+    <p class="subtitle">
+        To my favourite people,<br>
+        I have a little surprise for you. ❤️
+    </p>
+
+    <p class="click-text" id="clickText">
+        ↓ CLICK THE GIFT TO OPEN ↓
+    </p>
+
+    <div class="gift-area" id="giftArea">
+
+        <div class="gift" id="gift" onclick="openGift()">
+
+            <div class="bow">🎀</div>
+
+            <div class="lid"></div>
+
+            <div class="box"></div>
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="surprise" id="surprise">
+
+        <h2>To My Friends! ❤️</h2>
+
+        <div class="heart">💝</div>
+
+        <p>
+            Life is more beautiful with people like you in it.
+            Thank you for all the laughter, crazy moments,
+            silly conversations and unforgettable memories.
+
+            <br><br>
+
+            We may not have everything figured out,
+            but at least we have each other!
+
+            <br><br>
+
+            Here's to more adventures, more laughter,
+            more memories and many more crazy moments together.
+
+            <br><br>
+
+            I hope your Christmas is filled with happiness,
+            love, surprises and everything your heart wishes for.
+        </p>
+
+        <div class="heart">🎄✨🎁</div>
+
+        <p class="from">
+            With lots of love,<br>
+            Your favourite human 💗
+        </p>
+
+        <button onclick="celebrate()">Celebrate Again 🎉</button>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE • CHRISTMAS 2026 ❤️
+    </div>
+
+</div>
+
+<script>
+
+// Falling snow
+
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 250);
+
+
+let opened = false;
+
+function openGift() {
+
+    if (opened) return;
+
+    opened = true;
+
+    const gift = document.getElementById("gift");
+    const surprise = document.getElementById("surprise");
+    const clickText = document.getElementById("clickText");
+
+    gift.classList.add("open");
+
+    clickText.classList.add("hidden");
+
+    setTimeout(() => {
+
+        gift.style.display = "none";
+
+        surprise.style.display = "block";
+
+        createConfetti();
+
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 900);
+
+}
+
+function createConfetti() {
+
+    const colors = [
+        "#f7dba8",
+        "#ed6970",
+        "#ffffff",
+        "#b5e5c9",
+        "#f5a5c5"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5000);
+
+    }
+
+}
+
+
+function celebrate() {
+    createConfetti();
+}
+
+</script>
+
+</body>
+</html>
